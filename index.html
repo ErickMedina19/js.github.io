@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Semáforo Interactivo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    
+    .circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 20px auto;
+      background-color: gray;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Colores de semáforo */
+    .rojo {
+      background-color: red;
+    }
+
+    .amarillo {
+      background-color: yellow;
+    }
+
+    .verde {
+      background-color: green;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #estado {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="circle" id="semaforo"></div>
+  <button onclick="cambiarColor()">Siguiente</button>
+  <div id="estado">Alto</div>
+
+  <script>
+    const colores = ['rojo', 'amarillo', 'verde'];
+    const estados = {
+      rojo: 'Alto',
+      amarillo: 'Precaución',
+      verde: 'Avanza'
+    };
+
+    let indice = 0;
+
+    function cambiarColor() {
+      const semaforo = document.getElementById('semaforo');
+      const estadoTexto = document.getElementById('estado');
+
+      // Quitar todas las clases de color
+      semaforo.classList.remove(...colores);
+
+      // Añadir el siguiente color
+      const colorActual = colores[indice];
+      semaforo.classList.add(colorActual);
+
+      // Cambiar el texto
+      estadoTexto.textContent = estados[colorActual];
+
+      // Avanzar al siguiente color
+      indice = (indice + 1) % colores.length;
+    }
+
+    // Inicializar con rojo
+    cambiarColor();
+  </script>
+
+</body>
+</html>
